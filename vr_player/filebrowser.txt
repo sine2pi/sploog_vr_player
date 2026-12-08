@@ -1,0 +1,118 @@
+VR VIDEO PLAYER CONTROLS
+
+The player opens http://localhost/deovr.php as the default library and falls
+back to C:\Users\sin2pi\Videos\vids when WAMP is unavailable. The site is used
+as a native JSON catalog; Chromium is not embedded. The VR browser shows a
+three-column cover grid, metadata, multipart selections, and plays a low-rate
+preview clip when the WAMP record provides one. Local filesystem browsing uses
+the same grid and automatically loads sidecar JPG/PNG/WebP covers. Localhost
+media URLs are mapped to C:\wamp64\www for direct native 8K/HEVC decoding.
+
+The menu is sized for the Focus Vision's 120-degree field of view and the
+headset/OpenXR runtime applies the measured IPD. At the default 2 m viewing
+distance the panel occupies approximately 90 degrees horizontally.
+
+Filename search
+  Keyboard F: open filename search; type to filter and press Enter/Escape to finish
+  Backspace deletes; filtered entries remain on screen after finishing
+  VR left A/X: open or finish search while the menu is open
+  A QWERTY keyboard panel appears below the library
+  Either thumbstick: move the highlighted key
+  Either trigger: press the highlighted key
+  Left grip: delete the last character
+  Keys include Space, Back, Clear, and Done
+
+The WAMP catalog lazy-loads C:\wamp64\www\videodb.json on first search and uses
+the scene base name plus every indexed multipart filename. Local browsing also
+searches the visible filenames without loading the WAMP database.
+
+Controller controls
+  Right A/X button or menu button: show/hide the library
+  Trigger: select/open the highlighted item
+  Thumbstick up/down: browse files (when the menu is open)
+  Right thumbstick up/down: browse by a full menu page
+  Thumbstick left: parent directory (when the menu is open)
+  Thumbstick right: open selected directory/file
+  Thumbstick left/right: seek ten seconds (while playing)
+  Thumbstick click: play/pause
+  Thumbstick click while the library is open: toggle subtitles
+  Left B/Y while the library is open: toggle experimental subtitle narration
+  Right thumbstick up/down while playing: zoom in/out
+  Left thumbstick up/down while playing: volume
+  Hold right grip + left thumbstick up/down: vertical height/horizon offset
+  Left A/X: decrease convergence
+  Left B/Y: increase convergence
+  Right A/X: menu
+  Right B/Y: cycle mono, SBS, and over-under stereo
+  Hold right grip/squeeze and rotate controller: drag video/dome orientation
+  Left grip/squeeze: reset orientation and zoom
+
+Playback scrubbing
+  The seek bar is hidden during playback and appears only when paused
+  Left stick left/right: seek 10 seconds
+  Right stick left/right while paused: seek 1 second
+  The HUD shows filename, current time, and total duration
+
+Alpha-packed filenames automatically enable camera passthrough:
+  *_ALPHA.mp4: DeoVR fisheye corner-packed matte (40% scale, 0px padding)
+  *_ALPHA_BELOW.mp4: stereo color above and alpha matte below
+  *_ALPHA_RIGHT.mp4: stereo alpha matte to the right of the color image
+
+For a separate mask stream, name it exactly:
+  VideoName.mp4
+  VideoName_XALPHA.mp4
+
+The _XALPHA file is hidden from the library browser, muted, decoded separately,
+and continuously resynchronized to the main video on playback and seeking.
+Its RGB channels are summed in linear color space and multiplied by 2.0 by
+default. The multiplier, DeoVR pack scale, and pixel padding are saved settings.
+
+Normal filenames automatically return to opaque immersive-video mode.
+
+Keyboard controls
+  M/Escape: menu
+  Up/Down/Page Up/Page Down/Enter/Backspace: library navigation
+  Space: pause/resume
+  Left/Right: seek ten seconds
+  Plus/Minus: volume
+  1/2/3: mono/SBS/over-under
+  A: cycle alpha-matte packing
+  C/V: shared horizontal convergence adjustment
+  Ctrl+C/V: left-eye horizontal alignment
+  Shift+C/V: right-eye horizontal alignment
+  Alt+C/V: left-eye vertical alignment
+  Alt+Shift+C/V: right-eye vertical alignment
+  S: swap SBS eye order
+  T: reset shared convergence, eye offsets, and eye order
+  Z/X: zoom out/in
+  G/H: move the video horizon up/down
+  R: recenter
+  L: switch between the WAMP catalog and local filesystem
+  F: search filenames
+  U: toggle subtitles
+  P: toggle experimental subtitle narration
+  O: cycle the installed Phonon voices
+
+External subtitle sidecars are detected beside the video and from the localhost
+catalog. Rubonnek's Subtitle Importer parses SRT/VTT/ASS/SSA and other supported
+formats once at load time. Text is synchronized to playback and shown on a
+head-locked panel below the center of the view, so it remains independent from
+the video/matte texture.
+
+Experimental subtitle narration uses Phonon on-device TTS. It is off at launch,
+loads the bundled local model only the first time P is pressed, speaks only the
+active subtitle cue, and fully mutes the movie audio while narration is enabled. Subtitle text and
+voice are independently toggleable, so narration continues while the visual
+panel is hidden. Pause, seek, stop, and video changes cancel narration immediately.
+
+H.264 and HEVC videos in MP4, MOV, or M4V containers use Windows Media
+Foundation through the Native Video extension. The player forces Godot's D3D12
+renderer so decoded NV12/P010 surfaces can be presented from the GPU without a
+CPU frame copy. Native-resolution 8K HEVC Main10, seeking, audio, and in-app
+volume control are handled by this single decoder.
+
+You can override paths when launching:
+  Godot ... -- --library "C:\path\to\videos"
+  Godot ... -- --video "C:\path\to\movie.mp4"
+  Godot ... -- --video "C:\path\to\movie.mp4"
+  Godot ... -- --web-item 0 --web-part 0

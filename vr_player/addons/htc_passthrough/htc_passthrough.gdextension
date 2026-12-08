@@ -1,0 +1,9 @@
+[configuration]
+
+entry_symbol = "htc_passthrough_library_init"
+compatibility_minimum = "4.7"
+
+[libraries]
+
+windows.debug.x86_64 = "res://addons/htc_passthrough/libhtc_passthrough.windows.template_release.x86_64.dll"
+windows.release.x86_64 = "res://addons/htc_passthrough/libhtc_passthrough.windows.template_release.x86_64.dll"

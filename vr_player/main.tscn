@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bd1sevukdefvp"]
+
+[ext_resource type="Script" uid="uid://bga6ggl6y8x0f" path="res://player.gd" id="1_script"]
+
+[node name="Main" type="Node3D" unique_id=1479272518]
+script = ExtResource("1_script")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=65036685]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1979477490]
+current = true
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=665580004]
+tracker = &"left_hand"
+pose = &"aim"
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=170842005]
+tracker = &"right_hand"
+pose = &"aim"
